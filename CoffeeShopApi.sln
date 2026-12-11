@@ -5,6 +5,8 @@ VisualStudioVersion = 17.14.37301.10 d17.14
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CoffeeShopApi", "CoffeeShopApi\CoffeeShopApi.csproj", "{15C16D31-7F5A-4A83-ABCE-E49FADF230AF}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CoffeeShopApi.Tests", "CoffeeShopApi.Tests\CoffeeShopApi.Tests.csproj", "{E53E1E63-65A1-4C10-944E-D8468311E2A7}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{15C16D31-7F5A-4A83-ABCE-E49FADF230AF}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{15C16D31-7F5A-4A83-ABCE-E49FADF230AF}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{15C16D31-7F5A-4A83-ABCE-E49FADF230AF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E53E1E63-65A1-4C10-944E-D8468311E2A7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E53E1E63-65A1-4C10-944E-D8468311E2A7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E53E1E63-65A1-4C10-944E-D8468311E2A7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E53E1E63-65A1-4C10-944E-D8468311E2A7}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

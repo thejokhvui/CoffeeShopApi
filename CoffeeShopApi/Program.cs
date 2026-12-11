@@ -1,15 +1,34 @@
 using System.Security.Cryptography;
 using System.Text;
+using System.Threading.RateLimiting;
 using CoffeeShopApi.Data;
 using CoffeeShopApi.Middlewares;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Логи пишемо в консоль і у файл, новий файл щодня
+builder.Host.UseSerilog((context, config) => config
+    .ReadFrom.Configuration(context.Configuration)
+    .MinimumLevel.Override("Microsoft", Serilog.Events.LogEventLevel.Warning)
+    .WriteTo.Console()
+    .WriteTo.File("logs/coffeeshop-.log", rollingInterval: RollingInterval.Day, retainedFileCountLimit: 7));
+
 builder.Services.AddControllers();
+builder.Services.AddHealthChecks();
+
+// Захист від підбору пароля: 5 спроб за хвилину з однієї адреси
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.AddPolicy("login", context => RateLimitPartition.GetFixedWindowLimiter(
+        context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+        _ => new FixedWindowRateLimiterOptions { PermitLimit = 5, Window = TimeSpan.FromMinutes(1) }));
+});
 
 builder.Services.AddDbContext<CoffeeShopContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("CoffeeShop")));
@@ -50,16 +69,6 @@ builder.Services.AddSwaggerGen(options =>
     options.AddSecurityRequirement(new OpenApiSecurityRequirement { [scheme] = Array.Empty<string>() });
 });
 
-builder.Services.AddCors(options =>
-{
-    options.AddDefaultPolicy(policy =>
-    {
-        policy.AllowAnyOrigin()
-              .AllowAnyHeader()
-              .AllowAnyMethod();
-    });
-});
-
 var app = builder.Build();
 
 // Створюємо або оновлюємо базу під час запуску
@@ -71,7 +80,19 @@ using (var scope = app.Services.CreateScope())
 if (string.IsNullOrEmpty(app.Configuration["Admin:Password"]))
     app.Logger.LogWarning("Admin:Password не заданий, вхід для адміна вимкнено.");
 
+app.UseSerilogRequestLogging();
 app.UseMiddleware<ExceptionHandlingMiddleware>();
+
+app.Use(async (context, next) =>
+{
+    var headers = context.Response.Headers;
+    headers["X-Content-Type-Options"] = "nosniff";
+    headers["X-Frame-Options"] = "DENY";
+    headers["Referrer-Policy"] = "no-referrer";
+    if (!context.Request.Path.StartsWithSegments("/swagger"))
+        headers["Content-Security-Policy"] = "default-src 'self'; img-src 'self' data:; frame-ancestors 'none'";
+    await next();
+});
 
 if (app.Environment.IsDevelopment())
 {
@@ -79,9 +100,15 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseCors();
+app.UseDefaultFiles();
+app.UseStaticFiles();
+app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
+app.MapHealthChecks("/health");
 
 app.Run();
+
+// Потрібно для інтеграційних тестів
+public partial class Program { }

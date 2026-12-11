@@ -1,0 +1,62 @@
+:root { --bg: #f8f5f2; --text: #3b3028; --muted: #6f6258; --brand: #6f4e37; --dark: #543a28; --line: #e0d8d0; --error: #b3261e; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+h1, h2, h3 { color: var(--brand); line-height: 1.2; margin: 0 0 16px; }
+h1 { font-size: 32px; } h2 { font-size: 22px; } h3 { font-size: 18px; margin: 24px 0 12px; }
+.top { display: flex; justify-content: space-between; align-items: center; min-height: 64px; padding: 0 24px; background: var(--brand); }
+.top a, .plain { color: #fff; background: none; }
+.brand { font-size: 22px; font-weight: 700; text-decoration: none; }
+.layout { display: grid; grid-template-columns: 1fr 340px; gap: 32px; max-width: 1080px; margin: 0 auto; padding: 32px 24px; align-items: start; }
+.admin { max-width: 1080px; margin: 0 auto; padding: 32px 24px; }
+.narrow { max-width: 380px; margin: 0 auto; }
+.card, .product { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.card + .card { margin-top: 24px; }
+.products { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.products[aria-busy] { min-height: 600px; align-content: start; }
+.product { display: flex; flex-direction: column; gap: 8px; }
+.product h2 { margin: 0; font-size: 19px; }
+.product p { margin: 0; flex: 1; }
+.price { font-weight: 700; font-size: 18px; }
+.muted { color: var(--muted); }
+.error { color: var(--error); margin: 4px 0 12px; min-height: 24px; }
+button { min-height: 44px; padding: 8px 16px; border: 1px solid var(--brand); border-radius: 8px; background: #fff; color: var(--brand); font: inherit; cursor: pointer; }
+button:hover { background: #f3ece6; }
+.primary { background: var(--brand); color: #fff; }
+.primary:hover { background: var(--dark); }
+button:disabled { opacity: .6; cursor: wait; }
+.plain { border-color: #fff; } .plain:hover { background: var(--dark); }
+.wide { width: 100%; }
+:focus-visible { outline: 3px solid #d08a4e; outline-offset: 2px; }
+label { display: block; margin-bottom: 4px; font-weight: 600; }
+input, select { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid #94877c; border-radius: 8px; font: inherit; background: #fff; color: inherit; }
+input[type=checkbox] { width: 22px; min-height: 22px; }
+input[aria-invalid=true] { border-color: var(--error); }
+.narrow input { margin-bottom: 12px; }
+.cart { position: sticky; top: 16px; }
+#cart-items { list-style: none; margin: 0; padding: 0; }
+#cart-items li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.row h2 { margin: 0; }
+.qty { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.qty button { width: 44px; padding: 0; } .qty .remove { width: auto; padding: 0 12px; margin-left: auto; }
+.total { font-size: 18px; }
+.table { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+td input:not([type=checkbox]) { min-width: 110px; } td select { min-width: 140px; }
+.product-form { display: grid; grid-template-columns: 2fr 1fr 3fr auto; gap: 12px; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 150%); max-width: calc(100% - 32px); padding: 14px 20px; border-radius: 8px; background: #2d241d; color: #fff; transition: transform .2s; visibility: hidden; z-index: 5; }
+.toast.show { transform: translate(-50%, 0); visibility: visible; }
+.toast.bad { background: var(--error); }
+.cart-link { display: none; }
+@media (max-width: 768px) {
+    .layout { grid-template-columns: 1fr; padding: 24px 16px 96px; }
+    .admin { padding: 24px 16px; } .top { padding: 0 16px; }
+    .cart { position: static; }
+    .product-form { grid-template-columns: 1fr; }
+    .cart-link { display: block; position: fixed; left: 16px; right: 16px; bottom: 16px; padding: 14px; border-radius: 8px; background: var(--brand); color: #fff; text-align: center; font-weight: 600; text-decoration: none; }
+    .toast { bottom: 88px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .toast { transition: none; } }

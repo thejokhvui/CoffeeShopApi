@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="CoffeeWeb: онлайн-замовлення кави">
+    <title>CoffeeWeb - меню кав'ярні</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="/">CoffeeWeb</a><a href="admin.html">Для персоналу</a></header>
+
+<main class="layout">
+    <section aria-labelledby="menu-title">
+        <h1 id="menu-title">Меню</h1>
+        <div id="products" class="products" aria-busy="true"><p class="muted">Завантаження меню...</p></div>
+    </section>
+
+    <aside class="card cart" id="cart" aria-labelledby="cart-title">
+        <h2 id="cart-title">Ваш кошик</h2>
+        <ul id="cart-items"></ul>
+        <p class="total">Разом: <strong id="total">0 грн</strong></p>
+        <form id="order-form" novalidate>
+            <label for="name">Ваше ім'я</label>
+            <input id="name" maxlength="50" autocomplete="given-name" aria-describedby="name-error">
+            <p id="name-error" class="error" role="alert"></p>
+            <button class="primary wide" id="submit">Замовити</button>
+        </form>
+        <div id="last-order" class="muted" aria-live="polite"></div>
+    </aside>
+</main>
+
+<a class="cart-link" id="cart-link" href="#cart" hidden></a>
+<div id="toast" class="toast" role="status"></div>
+<script src="common.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
