@@ -1,5 +1,6 @@
 ﻿using CoffeeShopApi.Data;
 using CoffeeShopApi.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -9,12 +10,11 @@ namespace CoffeeShopApi.Controllers
     [ApiController]
     public class ProductsController : ControllerBase
     {
-        private readonly AppDbContext _context;
+        private readonly CoffeeShopContext _context;
 
-        public ProductsController(AppDbContext context)
+        public ProductsController(CoffeeShopContext context)
         {
             _context = context;
-            _context.Database.EnsureCreated(); 
         }
 
         [HttpGet]
@@ -31,6 +31,7 @@ namespace CoffeeShopApi.Controllers
             return product;
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<ActionResult<Product>> CreateProduct(Product product)
         {

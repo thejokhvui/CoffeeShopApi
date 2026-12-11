@@ -1,10 +1,13 @@
-﻿namespace CoffeeShopApi.Models
+﻿using System.Text.Json.Serialization;
+
+namespace CoffeeShopApi.Models
 {
     public class OrderItem
     {
         public int Id { get; set; }
 
         public int OrderId { get; set; }
+        [JsonIgnore] // інакше Order і OrderItem зациклюються в JSON
         public Order Order { get; set; } 
 
         public int ProductId { get; set; }
