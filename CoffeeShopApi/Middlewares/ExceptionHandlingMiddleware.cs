@@ -1,4 +1,4 @@
-﻿using System.Net;
+using System.Net;
 using System.Text.Json;
 
 namespace CoffeeShopApi.Middlewares
@@ -20,14 +20,19 @@ namespace CoffeeShopApi.Middlewares
             {
                 await _next(context); 
             }
+            catch (Exception) when (context.RequestAborted.IsCancellationRequested)
+            {
+                // Клієнт сам закрив з'єднання, це не помилка сервера
+                _logger.LogInformation("Клієнт перервав запит.");
+            }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Сталася непередбачена помилка.");
-                await HandleExceptionAsync(context, ex);
+                await HandleExceptionAsync(context);
             }
         }
 
-        private static Task HandleExceptionAsync(HttpContext context, Exception exception)
+        private static Task HandleExceptionAsync(HttpContext context)
         {
             context.Response.ContentType = "application/json";
             context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
@@ -35,8 +40,7 @@ namespace CoffeeShopApi.Middlewares
             var result = JsonSerializer.Serialize(new
             {
                 StatusCode = context.Response.StatusCode,
-                Message = "Виникла внутрішня помилка сервера. Будь ласка, спробуйте пізніше.",
-                Detailed = exception.Message 
+                Message = "Виникла внутрішня помилка сервера. Будь ласка, спробуйте пізніше."
             });
 
             return context.Response.WriteAsync(result);

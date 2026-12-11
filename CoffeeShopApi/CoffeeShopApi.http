@@ -1,6 +1,6 @@
 @CoffeeShopApi_HostAddress = http://localhost:5043
 
-GET {{CoffeeShopApi_HostAddress}}/weatherforecast/
+GET {{CoffeeShopApi_HostAddress}}/api/products
 Accept: application/json
 
 ###

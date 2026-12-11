@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CoffeeWeb - панель адміністратора</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="/">CoffeeWeb</a><button id="logout" class="plain" hidden>Вийти</button></header>
+
+<main class="admin">
+    <form id="login-form" class="card narrow">
+        <h1>Вхід</h1>
+        <label for="username">Логін</label><input id="username" autocomplete="username" required>
+        <label for="password">Пароль</label><input id="password" type="password" autocomplete="current-password" required>
+        <p id="login-error" class="error" role="alert"></p>
+        <button class="primary wide">Увійти</button>
+    </form>
+
+    <div id="panel" hidden>
+        <h1>Панель адміністратора</h1>
+        <section class="card">
+            <div class="row"><h2>Замовлення</h2><button id="refresh">Оновити</button></div>
+            <div id="orders"></div>
+        </section>
+        <section class="card">
+            <h2>Меню</h2>
+            <div id="products"></div>
+            <h3>Новий товар</h3>
+            <form id="new-product" class="product-form">
+                <input name="name" aria-label="Назва" placeholder="Назва" required minlength="2" maxlength="60">
+                <input name="price" aria-label="Ціна, грн" placeholder="Ціна" type="number" min="0.01" max="10000" step="0.01" required>
+                <input name="description" aria-label="Опис" placeholder="Опис" maxlength="200">
+                <button class="primary">Додати</button>
+            </form>
+        </section>
+    </div>
+</main>
+<div id="toast" class="toast" role="status"></div>
+<script src="common.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
