@@ -1,4 +1,5 @@
 # Запуск усього застосунку однією командою: docker compose up -d --build
+name: coffeeweb
 services:
   api:
     build: .
