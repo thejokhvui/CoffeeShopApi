@@ -8,18 +8,30 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using Serilog;
+using Serilog.Formatting.Compact;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Логи пишемо в консоль і у файл, новий файл щодня
-builder.Host.UseSerilog((context, config) => config
-    .ReadFrom.Configuration(context.Configuration)
-    .MinimumLevel.Override("Microsoft", Serilog.Events.LogEventLevel.Warning)
-    .WriteTo.Console()
-    .WriteTo.File("logs/coffeeshop-.log", rollingInterval: RollingInterval.Day, retainedFileCountLimit: 7));
+// Логи пишемо в JSON (структуровано): у файл завжди, у консоль поза Development.
+// У Development консоль лишається текстовою, щоб її було зручно читати.
+builder.Host.UseSerilog((context, config) =>
+{
+    config
+        .ReadFrom.Configuration(context.Configuration)
+        .MinimumLevel.Override("Microsoft", Serilog.Events.LogEventLevel.Warning)
+        .Enrich.FromLogContext()
+        .Enrich.WithProperty("App", "CoffeeShopApi")
+        .WriteTo.File(new CompactJsonFormatter(), "logs/coffeeshop-.json",
+            rollingInterval: RollingInterval.Day, retainedFileCountLimit: 7);
+    if (context.HostingEnvironment.IsDevelopment())
+        config.WriteTo.Console();
+    else
+        config.WriteTo.Console(new CompactJsonFormatter());
+});
 
 builder.Services.AddControllers();
-builder.Services.AddHealthChecks();
+// /health повертає Healthy, тільки якщо є з'єднання з базою
+builder.Services.AddHealthChecks().AddDbContextCheck<CoffeeShopContext>();
 
 // Захист від підбору пароля: 5 спроб за хвилину з однієї адреси
 builder.Services.AddRateLimiter(options =>

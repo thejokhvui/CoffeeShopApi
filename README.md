@@ -17,7 +17,22 @@ dotnet run --launch-profile http
 - Swagger: http://localhost:5043/swagger
 - Перевірка стану: http://localhost:5043/health
 
-База `coffeeshop.db` створюється сама. Логи лежать у папці `logs`.
+База `coffeeshop.db` створюється сама. Логи пишуться у форматі JSON у папку `logs` (`coffeeshop-YYYYMMDD.json`).
+
+## Запуск у Docker
+
+Потрібен лише Docker, .NET ставити не треба.
+
+```bash
+cp .env.example .env      # впишіть Jwt__Key і Admin__Password
+docker compose up -d --build
+```
+
+- Сайт: http://localhost:8080
+- Перевірка стану: http://localhost:8080/health (Healthy, тільки якщо є зв'язок з базою)
+- Логи (JSON): `docker compose logs -f api`
+
+База і логи лежать у томах `coffee-data` і `coffee-logs`, тому не зникають після перезапуску.
 
 ## Тести
 

@@ -1,0 +1,18 @@
+# Запуск усього застосунку однією командою: docker compose up -d --build
+name: coffeeweb
+services:
+  api:
+    build: .
+    image: coffeeweb-api
+    container_name: coffeeweb-api
+    ports:
+      - "8080:8080"
+    env_file: .env          # секрети (Jwt__Key, Admin__Password), не в репозиторії
+    volumes:
+      - coffee-data:/app/data   # база SQLite не зникає після перезапуску
+      - coffee-logs:/app/logs   # JSON-логи Serilog
+    restart: unless-stopped
+
+volumes:
+  coffee-data:
+  coffee-logs:
