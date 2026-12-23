@@ -1,0 +1,9 @@
+**/bin
+**/obj
+**/logs
+**/*.db
+**/*.db-*
+.git
+.vs
+.env
+CoffeeShopApi.Tests
